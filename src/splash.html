@@ -1,32 +1,79 @@
+<!--
+ * Copyright (C) 2025 Gezine
+ * Modified for Y2JB NEXUS
+ -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Y2JB NEXUS</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <title>Y2JB NEXUS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      background-color: #050807;
-      color: #00ff41;
-      font-family: "Courier New", Courier, monospace;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background-image: radial-gradient(circle at top, rgba(0, 255, 65, 0.14), transparent 65%);
-    }
+        body {
+            font-family: "Courier New", Courier, monospace;
+            background-color: #050807;
+            color: #00ff41;
+            margin: 0;
+            padding: 24px;
+            overflow: hidden;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at top, rgba(0, 255, 65, 0.15), transparent 65%),
+                url('splash_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
 
-    .nexus-frame {
-      width: 100%;
-      max-width: 780px;
-      border: 2px solid #00ff41;
-      border-radius: 14px;
-      background: rgba(6, 12, 9
+        /* إطار علوي يظهر فوق الخلفية دون أن يمسحه main.js */
+        body::before {
+            content: "SYSTEM: ONLINE          Y2JB AUTOLOADER — NEXUS          NEXUS CORE ACTIVE";
+            position: fixed;
+            top: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #00ff41;
+            text-shadow: 0 0 8px #00ff41;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* صندوق السجلات الذي يستخدمه main.js */
+        #output {
+            position: fixed;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            max-width: 900px;
+            max-height: 55vh;
+            overflow: hidden;
+            background: rgba(6, 12, 9, 0.86);
+            border: 2px solid #00ff41;
+            border-radius: 12px;
+            padding: 18px 22px;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.35), inset 0 0 18px rgba(0, 255, 65, 0.12);
+            color: #d8ffe0;
+            font-size: 16px;
+            line-height: 1.45;
+            z-index: 5;
+        }
+
+        #output div {
+            white-space: pre;
+            text-shadow: 0 0 4px rgba(0, 255, 65, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <script src="main.js"></script>
+</body>
+</html>
