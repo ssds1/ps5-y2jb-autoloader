@@ -121,6 +121,7 @@ function trigger() {
         }
     };
 
+    // Y2JB NEXUS UI
     window.autoloader_ui = function() {
         if (document.getElementById("autoloader_ui")) {
             const existing_ui = document.getElementById("autoloader_ui");
@@ -141,60 +142,174 @@ function trigger() {
         autoloader_ui.style.transform = "scale(" + scale + ")";
         autoloader_ui.style.transformOrigin = "top left";
         autoloader_ui.style.zIndex = "9999";
-        autoloader_ui.style.backgroundColor = "#272727";
-        autoloader_ui.style.border = "1px solid black";
-        autoloader_ui.style.padding = "5px";
-        autoloader_ui.style.fontFamily = "Arial, sans-serif";
-        autoloader_ui.style.fontSize = "8px";
+        autoloader_ui.style.overflow = "hidden";
+        autoloader_ui.style.fontFamily = "'Segoe UI', Arial, sans-serif";
+        autoloader_ui.style.color = "#e8fff3";
+        autoloader_ui.style.background =
+            "radial-gradient(circle at 50% 42%, rgba(0, 255, 136, 0.14) 0%, rgba(4, 24, 18, 0.92) 48%, rgba(2, 10, 9, 0.99) 100%)";
+
+        // Cyber circuit grid & glow lines overlay
+        const bgGrid = document.createElement("div");
+        bgGrid.style.position = "absolute";
+        bgGrid.style.inset = "0";
+        bgGrid.style.pointerEvents = "none";
+        bgGrid.style.opacity = "0.35";
+        bgGrid.style.backgroundImage =
+            "linear-gradient(rgba(0, 255, 136, 0.14) 1px, transparent 1px), " +
+            "linear-gradient(90deg, rgba(0, 255, 136, 0.14) 1px, transparent 1px)";
+        bgGrid.style.backgroundSize = "48px 48px";
+        autoloader_ui.appendChild(bgGrid);
+
+        // Decorative circuit lines & corner nodes
+        const circuitSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        circuitSvg.setAttribute("viewBox", "0 0 1920 1080");
+        circuitSvg.style.position = "absolute";
+        circuitSvg.style.inset = "0";
+        circuitSvg.style.width = "100%";
+        circuitSvg.style.height = "100%";
+        circuitSvg.style.pointerEvents = "none";
+        circuitSvg.innerHTML = `
+            <g stroke="#00ff88" stroke-opacity="0.35" stroke-width="2" fill="none">
+                <path d="M0 240 H260 L330 310 H520" />
+                <path d="M0 780 H220 L310 690 H490" />
+                <path d="M1920 240 H1660 L1590 310 H1400" />
+                <path d="M1920 780 H1700 L1610 690 H1430" />
+                <circle cx="520" cy="310" r="6" fill="#00ff88" fill-opacity="0.5" />
+                <circle cx="490" cy="690" r="6" fill="#00ff88" fill-opacity="0.5" />
+                <circle cx="1400" cy="310" r="6" fill="#00ff88" fill-opacity="0.5" />
+                <circle cx="1430" cy="690" r="6" fill="#00ff88" fill-opacity="0.5" />
+                <circle cx="240" cy="860" r="110" stroke-opacity="0.22" />
+                <circle cx="240" cy="860" r="72" stroke-dasharray="14 10" stroke-opacity="0.3" />
+                <circle cx="1680" cy="860" r="110" stroke-opacity="0.22" />
+                <circle cx="1680" cy="860" r="72" stroke-dasharray="14 10" stroke-opacity="0.3" />
+            </g>
+        `;
+        autoloader_ui.appendChild(circuitSvg);
+
+        // Top bar: SYSTEM: ONLINE (left) & NEXUS CORE ACTIVE (right)
+        const topBar = document.createElement("div");
+        topBar.style.position = "relative";
+        topBar.style.zIndex = "2";
+        topBar.style.display = "flex";
+        topBar.style.justifyContent = "space-between";
+        topBar.style.alignItems = "center";
+        topBar.style.padding = "34px 52px 0 52px";
+        topBar.style.fontFamily = "monospace";
+        topBar.style.fontSize = "24px";
+        topBar.style.letterSpacing = "2px";
+
+        const leftStatus = document.createElement("div");
+        leftStatus.style.display = "flex";
+        leftStatus.style.alignItems = "center";
+        leftStatus.style.gap = "12px";
+        leftStatus.style.color = "#7dffb8";
+        leftStatus.innerHTML = `<span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #00ff88;box-shadow:0 0 10px #00ff88;"></span><span>SYSTEM: ONLINE</span>`;
+
+        const rightStatus = document.createElement("div");
+        rightStatus.style.display = "flex";
+        rightStatus.style.alignItems = "center";
+        rightStatus.style.gap = "12px";
+        rightStatus.style.color = "#7dffb8";
+        rightStatus.innerHTML = `<span>NEXUS CORE ACTIVE</span><span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#00ff88;box-shadow:0 0 12px #00ff88;"></span>`;
+
+        topBar.appendChild(leftStatus);
+        topBar.appendChild(rightStatus);
+        autoloader_ui.appendChild(topBar);
+
+        // Header block: Y2JB red badge + Autoloader + [NEXUS]
+        const header = document.createElement("div");
+        header.style.position = "relative";
+        header.style.zIndex = "2";
+        header.style.textAlign = "center";
+        header.style.marginTop = "10px";
+
+        const badge = document.createElement("div");
+        badge.textContent = "Y2JB";
+        badge.style.display = "inline-block";
+        badge.style.background = "#e11d2a";
+        badge.style.color = "#ffffff";
+        badge.style.fontWeight = "900";
+        badge.style.fontSize = "44px";
+        badge.style.letterSpacing = "2px";
+        badge.style.padding = "8px 36px";
+        badge.style.borderRadius = "26px";
+        badge.style.boxShadow = "0 0 24px rgba(225, 29, 42, 0.55)";
+        header.appendChild(badge);
 
         const title = document.createElement("div");
-        title.textContent = "Y2JB Autoloader";
-        title.style.fontFamily = "monospace";
-        title.style.textAlign = "center";
-        title.style.fontWeight = "bold";
-        title.style.color = "#ccc";
-        title.style.padding = "10px";
-        title.style.borderRadius = "8px";
-        title.style.marginBottom = "5px";
-        title.style.fontSize = "42px";
-        title.style.marginTop = "60px";
-        autoloader_ui.appendChild(title);
+        title.textContent = "Autoloader";
+        title.style.fontSize = "66px";
+        title.style.fontWeight = "800";
+        title.style.color = "#ffffff";
+        title.style.lineHeight = "1.08";
+        title.style.marginTop = "10px";
+        title.style.textShadow = "0 2px 18px rgba(0, 0, 0, 0.85)";
+        header.appendChild(title);
 
+        const nexusTag = document.createElement("div");
+        nexusTag.textContent = "[ NEXUS ]";
+        nexusTag.style.fontFamily = "monospace";
+        nexusTag.style.fontSize = "56px";
+        nexusTag.style.fontWeight = "800";
+        nexusTag.style.letterSpacing = "6px";
+        nexusTag.style.color = "#39ff88";
+        nexusTag.style.marginTop = "6px";
+        nexusTag.style.textShadow = "0 0 18px rgba(57, 255, 136, 0.75)";
+        header.appendChild(nexusTag);
+
+        autoloader_ui.appendChild(header);
+
+        // Terminal log frame (neon green border + dark inner box)
         const logWrapper = document.createElement("div");
-        logWrapper.style.width = "62%";
-        logWrapper.style.height = "62%";        
-        logWrapper.style.position = "relative";
-        logWrapper.style.margin = "20px auto 0 auto";
-        logWrapper.style.padding = "0px";
-        logWrapper.style.color = "#ccc";
-        logWrapper.style.backgroundColor = "#000";
-        logWrapper.style.fontFamily = "monospace";
-        logWrapper.style.fontSize = "28px";
-        logWrapper.style.overflow = "hidden";
-        logWrapper.style.border = "2px solid red";
-        logWrapper.style.borderRadius = "8px";
-        logWrapper.style.overflowY = "scroll";
         logWrapper.id = "logWrapper";
+        logWrapper.style.position = "relative";
+        logWrapper.style.zIndex = "2";
+        logWrapper.style.width = "1060px";
+        logWrapper.style.height = "430px";
+        logWrapper.style.margin = "22px auto 0 auto";
+        logWrapper.style.padding = "18px 24px";
+        logWrapper.style.background = "rgba(3, 14, 11, 0.90)";
+        logWrapper.style.border = "3px solid #22ff77";
+        logWrapper.style.borderRadius = "22px";
+        logWrapper.style.boxShadow = "0 0 26px rgba(34, 255, 119, 0.35), inset 0 0 22px rgba(0, 255, 136, 0.14)";
+        logWrapper.style.color = "#d8ffe8";
+        logWrapper.style.fontFamily = "monospace";
+        logWrapper.style.fontSize = "25px";
+        logWrapper.style.lineHeight = "1.32";
+        logWrapper.style.overflowY = "scroll";
         autoloader_ui.appendChild(logWrapper);
 
         const logContainer = document.createElement("div");
         logContainer.id = "logContainer";
-        logContainer.style.position = "absolute";
-        logContainer.style.bottom = "0";
-        logContainer.style.padding = "10px";
+        logContainer.style.minHeight = "100%";
+        logContainer.style.display = "flex";
+        logContainer.style.flexDirection = "column";
+        logContainer.style.justifyContent = "flex-end";
         logWrapper.appendChild(logContainer);
 
+        // Bottom status / progress bar
         const progressBarContainer = document.createElement("div");
-        progressBarContainer.style.width = "60%";
-        progressBarContainer.style.height = "100px";
-        progressBarContainer.style.backgroundColor = "#202020";
-        progressBarContainer.style.border = "2px solid red";
-        progressBarContainer.style.borderRadius = "16px";
-        progressBarContainer.style.margin = "0 auto";
-        progressBarContainer.style.overflow = "hidden";
         progressBarContainer.style.position = "relative";
-        progressBarContainer.style.marginTop = "30px";
+        progressBarContainer.style.zIndex = "2";
+        progressBarContainer.style.width = "760px";
+        progressBarContainer.style.height = "84px";
+        progressBarContainer.style.margin = "24px auto 0 auto";
+        progressBarContainer.style.background = "rgba(6, 20, 16, 0.92)";
+        progressBarContainer.style.border = "3px solid #22ff77";
+        progressBarContainer.style.borderRadius = "18px";
+        progressBarContainer.style.boxShadow = "0 0 22px rgba(34, 255, 119, 0.3)";
+        progressBarContainer.style.overflow = "hidden";
         autoloader_ui.appendChild(progressBarContainer);
+
+        const progressBar = document.createElement("div");
+        progressBar.id = "progressBar";
+        progressBar.style.width = "100%";
+        progressBar.style.height = "100%";
+        progressBar.style.background = "linear-gradient(90deg, rgba(0, 170, 85, 0.45), rgba(34, 255, 119, 0.35))";
+        progressBar.style.transformOrigin = "left";
+        progressBar.style.transform = "scaleX(0)";
+        progressBar.style.transition = "transform 0.4s ease-in-out";
+        progressBarContainer.appendChild(progressBar);
 
         const progressLabel = document.createElement("div");
         progressLabel.id = "progressLabel";
@@ -203,21 +318,15 @@ function trigger() {
         progressLabel.style.top = "50%";
         progressLabel.style.left = "50%";
         progressLabel.style.transform = "translate(-50%, -50%)";
-        progressLabel.style.color = "#fff";
-        progressLabel.style.fontSize = "42px";
-        progressLabel.style.fontWeight = "bold";
-        progressLabel.style.zIndex = "1";
+        progressLabel.style.width = "100%";
+        progressLabel.style.textAlign = "center";
+        progressLabel.style.color = "#ffffff";
+        progressLabel.style.fontFamily = "'Segoe UI', Arial, sans-serif";
+        progressLabel.style.fontSize = "36px";
+        progressLabel.style.fontWeight = "800";
+        progressLabel.style.textShadow = "0 2px 10px rgba(0, 0, 0, 0.9)";
+        progressLabel.style.zIndex = "2";
         progressBarContainer.appendChild(progressLabel);
-
-        const progressBar = document.createElement("div");
-        progressBar.id = "progressBar";
-        progressBar.style.width = "100%";
-        progressBar.style.height = "100%";
-        progressBar.style.backgroundColor = "#aa0000";
-        progressBar.style.transformOrigin = "left";
-        progressBar.style.transform = "scaleX(0)";
-        progressBar.style.transition = "transform 0.5s ease-in-out";
-        progressBarContainer.appendChild(progressBar);
 
         document.body.appendChild(autoloader_ui);
     };
@@ -225,7 +334,7 @@ function trigger() {
     window.updateProgress = function(percent, message="Loading...") {
         const progressBar = document.getElementById("progressBar");
         if (progressBar) {
-            progressBar.style.transform = 'scaleX(' + percent/100 + ')';
+            progressBar.style.transform = 'scaleX(' + Math.max(0, Math.min(100, percent)) / 100 + ')';
         }
         const progressLabel = document.getElementById("progressLabel");
         if (progressLabel) {
@@ -242,17 +351,17 @@ function trigger() {
         if (logContainer) {
             const logEntry = document.createElement("div");
             if (type === "error") {
-                logEntry.style.color = "red";
+                logEntry.style.color = "#ff5c6c";
             } else if (type === "success") {
-                logEntry.style.color = "lightgreen";
+                logEntry.style.color = "#5dff9b";
             } else if (type === "warning") {
-                logEntry.style.color = "yellow";
+                logEntry.style.color = "#ffe66d";
             } else {
-                logEntry.style.color = "#ccc";
+                logEntry.style.color = "#d8ffe8";
             }
             logEntry.textContent = message;
             logContainer.appendChild(logEntry);
-            if (logContainer.childElementCount > 20) {
+            if (logContainer.childElementCount > 24) {
                 logContainer.removeChild(logContainer.firstChild);
             }
             const logWrapper = document.getElementById("logWrapper");
@@ -272,7 +381,7 @@ function trigger() {
     try {
         if (typeof window.autoloader_ui === 'function') {
             window.autoloader_ui();
-            window.uiLog("Y2JB Autoloader " + autoloader_version + " by PLK", "success");
+            window.uiLog("Y2JB Autoloader " + autoloader_version + " [NEXUS]", "success");
             window.updateProgress(0, "Running userland exploit...");
 
         }
