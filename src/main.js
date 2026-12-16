@@ -143,7 +143,7 @@ function trigger() {
         autoloader_ui.style.transformOrigin = "top left";
         autoloader_ui.style.zIndex = "9999";
         autoloader_ui.style.backgroundColor = "#020a08";
-        autoloader_ui.style.backgroundImage = "url('../y2jb_screenshot.png')";
+        autoloader_ui.style.backgroundImage = "url('y2jb_screenshot.png')";
         autoloader_ui.style.backgroundSize = "100% 100%";
         autoloader_ui.style.backgroundPosition = "center";
         autoloader_ui.style.backgroundRepeat = "no-repeat";
