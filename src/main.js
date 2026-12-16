@@ -121,7 +121,7 @@ function trigger() {
         }
     };
 
-    // Y2JB NEXUS UI (Cobalt-safe)
+    // Y2JB NEXUS UI - Exact Mockup Background + Live Overlay
     window.autoloader_ui = function() {
         if (document.getElementById("autoloader_ui")) {
             const existing_ui = document.getElementById("autoloader_ui");
@@ -142,115 +142,61 @@ function trigger() {
         autoloader_ui.style.transform = "scale(" + scale + ")";
         autoloader_ui.style.transformOrigin = "top left";
         autoloader_ui.style.zIndex = "9999";
-        autoloader_ui.style.backgroundColor = "#040d0a";
+        autoloader_ui.style.backgroundColor = "#020a08";
+        autoloader_ui.style.backgroundImage = "url('splash_bg.jpg')";
+        autoloader_ui.style.backgroundSize = "100% 100%";
+        autoloader_ui.style.backgroundPosition = "center";
+        autoloader_ui.style.backgroundRepeat = "no-repeat";
         autoloader_ui.style.overflow = "hidden";
-        autoloader_ui.style.fontFamily = "monospace";
-        autoloader_ui.style.color = "#d8ffe8";
 
-        // Top-left: SYSTEM: ONLINE
-        const leftStatus = document.createElement("div");
-        leftStatus.textContent = "◉ SYSTEM: ONLINE";
-        leftStatus.style.position = "absolute";
-        leftStatus.style.top = "34px";
-        leftStatus.style.left = "52px";
-        leftStatus.style.color = "#00ff88";
-        leftStatus.style.fontSize = "26px";
-        leftStatus.style.fontFamily = "monospace";
-        autoloader_ui.appendChild(leftStatus);
-
-        // Top-right: NEXUS CORE ACTIVE
-        const rightStatus = document.createElement("div");
-        rightStatus.textContent = "NEXUS CORE ACTIVE ◉";
-        rightStatus.style.position = "absolute";
-        rightStatus.style.top = "34px";
-        rightStatus.style.right = "52px";
-        rightStatus.style.color = "#00ff88";
-        rightStatus.style.fontSize = "26px";
-        rightStatus.style.fontFamily = "monospace";
-        autoloader_ui.appendChild(rightStatus);
-
-        // Header container
-        const header = document.createElement("div");
-        header.style.position = "relative";
-        header.style.textAlign = "center";
-        header.style.marginTop = "72px";
-        header.style.zIndex = "2";
-
-        const badge = document.createElement("div");
-        badge.textContent = "Y2JB";
-        badge.style.display = "inline-block";
-        badge.style.backgroundColor = "#e11d2a";
-        badge.style.color = "#ffffff";
-        badge.style.fontWeight = "bold";
-        badge.style.fontSize = "44px";
-        badge.style.padding = "8px 36px";
-        badge.style.borderRadius = "26px";
-        header.appendChild(badge);
-
-        const title = document.createElement("div");
-        title.textContent = "Autoloader";
-        title.style.fontSize = "66px";
-        title.style.fontWeight = "bold";
-        title.style.color = "#ffffff";
-        title.style.lineHeight = "1.08";
-        title.style.marginTop = "8px";
-        header.appendChild(title);
-
-        const nexusTag = document.createElement("div");
-        nexusTag.textContent = "[ NEXUS ]";
-        nexusTag.style.fontFamily = "monospace";
-        nexusTag.style.fontSize = "54px";
-        nexusTag.style.fontWeight = "bold";
-        nexusTag.style.color = "#39ff88";
-        nexusTag.style.marginTop = "4px";
-        header.appendChild(nexusTag);
-
-        autoloader_ui.appendChild(header);
-
-        // Terminal log box
+        // Live terminal box positioned exactly over the mockup's inner terminal
         const logWrapper = document.createElement("div");
         logWrapper.id = "logWrapper";
-        logWrapper.style.position = "relative";
-        logWrapper.style.width = "1060px";
-        logWrapper.style.height = "430px";
-        logWrapper.style.margin = "20px auto 0 auto";
-        logWrapper.style.padding = "18px 24px";
-        logWrapper.style.backgroundColor = "#030e0b";
-        logWrapper.style.border = "3px solid #22ff77";
-        logWrapper.style.borderRadius = "22px";
+        logWrapper.style.position = "absolute";
+        logWrapper.style.left = "548px";
+        logWrapper.style.top = "526px";
+        logWrapper.style.width = "815px";
+        logWrapper.style.height = "350px";
+        logWrapper.style.padding = "10px 16px";
+        logWrapper.style.backgroundColor = "#040a08";
+        logWrapper.style.border = "none";
+        logWrapper.style.borderRadius = "0px";
         logWrapper.style.color = "#d8ffe8";
         logWrapper.style.fontFamily = "monospace";
-        logWrapper.style.fontSize = "24px";
-        logWrapper.style.lineHeight = "1.3";
+        logWrapper.style.fontSize = "21px";
+        logWrapper.style.lineHeight = "1.32";
         logWrapper.style.overflow = "hidden";
         logWrapper.style.overflowY = "scroll";
+        logWrapper.style.zIndex = "2";
         autoloader_ui.appendChild(logWrapper);
 
         const logContainer = document.createElement("div");
         logContainer.id = "logContainer";
-        logContainer.style.position = "absolute";
-        logContainer.style.bottom = "0px";
-        logContainer.style.left = "0px";
-        logContainer.style.padding = "16px 24px";
         logWrapper.appendChild(logContainer);
 
-        // Progress bar container
+        // Progress bar positioned over the bottom red pill ("Autoload finished.")
         const progressBarContainer = document.createElement("div");
-        progressBarContainer.style.position = "relative";
-        progressBarContainer.style.width = "760px";
-        progressBarContainer.style.height = "84px";
-        progressBarContainer.style.margin = "24px auto 0 auto";
-        progressBarContainer.style.backgroundColor = "#061410";
-        progressBarContainer.style.border = "3px solid #22ff77";
-        progressBarContainer.style.borderRadius = "18px";
+        progressBarContainer.style.position = "absolute";
+        progressBarContainer.style.left = "758px";
+        progressBarContainer.style.top = "912px";
+        progressBarContainer.style.width = "404px";
+        progressBarContainer.style.height = "62px";
+        progressBarContainer.style.backgroundColor = "#7a1414";
+        progressBarContainer.style.border = "3px solid #ff3b3b";
+        progressBarContainer.style.borderRadius = "12px";
         progressBarContainer.style.overflow = "hidden";
+        progressBarContainer.style.zIndex = "3";
         autoloader_ui.appendChild(progressBarContainer);
 
         const progressBar = document.createElement("div");
         progressBar.id = "progressBar";
+        progressBar.style.position = "absolute";
+        progressBar.style.top = "0px";
+        progressBar.style.left = "0px";
         progressBar.style.width = "100%";
         progressBar.style.height = "100%";
-        progressBar.style.backgroundColor = "#00b359";
+        progressBar.style.backgroundColor = "#22ff77";
+        progressBar.style.opacity = "0.55";
         progressBar.style.transformOrigin = "left";
         progressBar.style.transform = "scaleX(0)";
         progressBarContainer.appendChild(progressBar);
@@ -262,9 +208,13 @@ function trigger() {
         progressLabel.style.top = "50%";
         progressLabel.style.left = "50%";
         progressLabel.style.transform = "translate(-50%, -50%)";
+        progressLabel.style.width = "100%";
+        progressLabel.style.textAlign = "center";
         progressLabel.style.color = "#ffffff";
-        progressLabel.style.fontSize = "36px";
+        progressLabel.style.fontFamily = "Arial, sans-serif";
+        progressLabel.style.fontSize = "28px";
         progressLabel.style.fontWeight = "bold";
+        progressLabel.style.textShadow = "0 2px 8px #000000";
         progressLabel.style.zIndex = "2";
         progressBarContainer.appendChild(progressLabel);
 
@@ -297,11 +247,11 @@ function trigger() {
             } else if (type === "warning") {
                 logEntry.style.color = "#ffe66d";
             } else {
-                logEntry.style.color = "#d8ffe8";
+                logEntry.style.color = "#e8fff3";
             }
             logEntry.textContent = message;
             logContainer.appendChild(logEntry);
-            if (logContainer.childElementCount > 14) {
+            if (logContainer.childElementCount > 15) {
                 logContainer.removeChild(logContainer.firstChild);
             }
             const logWrapper = document.getElementById("logWrapper");
